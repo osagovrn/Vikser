@@ -74,7 +74,6 @@ await writeFile(
   join(out, "robots.txt"),
   `User-agent: *
 Allow: /
-Disallow: /404
 
 Sitemap: ${siteUrl}/sitemap.xml
 `,
