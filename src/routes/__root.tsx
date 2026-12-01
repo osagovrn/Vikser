@@ -13,6 +13,8 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#05060a" },
       { name: "format-detection", content: "telephone=no" },
+      // подтверждение прав в Яндекс Вебмастере (дублирует HTML-файл в public/)
+      { name: "yandex-verification", content: "c570443c2c4cd105" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: asset("/favicon.svg") },
