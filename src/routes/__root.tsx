@@ -20,6 +20,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: asset("/favicon.svg") },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: asset("/icon-192.png") },
       { rel: "icon", type: "image/png", sizes: "96x96", href: asset("/favicon-96.png") },
       { rel: "icon", type: "image/png", sizes: "32x32", href: asset("/favicon-32.png") },
       { rel: "icon", type: "image/x-icon", href: asset("/favicon.ico"), sizes: "16x16 32x32 48x48" },
