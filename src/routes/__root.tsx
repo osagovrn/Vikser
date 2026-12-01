@@ -15,6 +15,8 @@ export const Route = createRootRoute({
       { name: "format-detection", content: "telephone=no" },
       // подтверждение прав в Яндекс Вебмастере (дублирует HTML-файл в public/)
       { name: "yandex-verification", content: "c570443c2c4cd105" },
+      // подтверждение прав в Google Search Console
+      { name: "google-site-verification", content: "-RwOAjmZCAORMgCK2hOdcLYVg1WjwNDWLJCGG-0KgZw" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: asset("/favicon.svg") },
