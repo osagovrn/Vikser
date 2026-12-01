@@ -23,8 +23,10 @@ const basePath = (process.env.VITE_BASE_PATH || "/").replace(/\/?$/, "/");
 const baseNoSlash = basePath.replace(/\/$/, "");
 
 const PAGES = [
+  // Статический хостинг отдаёт страницу из папки /privacy/ и редиректит на слэш,
+  // поэтому в sitemap и canonical указываем адрес со слэшем.
   { path: "/", priority: "1.0" },
-  { path: "/privacy", priority: "0.3" },
+  { path: "/privacy/", priority: "0.3" },
 ];
 
 if (!existsSync(join(src, "index.html")) && !existsSync(join(src, baseNoSlash, "index.html"))) {
@@ -53,6 +55,16 @@ const notFoundDir = join(out, "404");
 if (existsSync(join(notFoundDir, "index.html"))) {
   await rename(join(notFoundDir, "index.html"), join(out, "404.html"));
   await rm(notFoundDir, { recursive: true, force: true });
+}
+
+// Канонический адрес страницы политики — со слэшем, как его отдаёт статический хостинг
+const policyHtml = join(out, "privacy", "index.html");
+if (existsSync(policyHtml)) {
+  const html = await readFile(policyHtml, "utf8");
+  await writeFile(
+    policyHtml,
+    html.replaceAll(`${siteUrl}/privacy"`, `${siteUrl}/privacy/"`),
+  );
 }
 
 // GitHub Pages не должен прогонять файлы через Jekyll
