@@ -128,7 +128,7 @@ const projects: {
   {
     title: "Marriott",
     place: "пр-т Революции, 38",
-    note: "Гостиница Marriott. На втором этаже здания — банк ДОМ.РФ.",
+    note: "Гостиница Marriott. Два верхних этажа занимает банк ДОМ.РФ.",
     tags: "гостиница · банк",
     image: "/img/obj-marriott.webp",
   },
