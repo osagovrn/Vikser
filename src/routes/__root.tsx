@@ -89,6 +89,13 @@ function RootDocument() {
       </head>
       <body>
         <Outlet />
+        {METRIKA_ID ? (
+          <noscript
+            dangerouslySetInnerHTML={{
+              __html: `<div><img src="https://mc.yandex.ru/watch/${METRIKA_ID}" style="position:absolute; left:-9999px;" alt="" /></div>`,
+            }}
+          />
+        ) : null}
         <CookieNotice />
         <Scripts />
       </body>

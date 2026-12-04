@@ -37,6 +37,7 @@ jobs:
         env:
           VITE_SITE_URL: ${{ vars.SITE_URL || 'https://yvwvy.ru/Vikser' }}
           VITE_BASE_PATH: ${{ vars.SITE_URL && '/' || '/Vikser/' }}
+          VITE_METRIKA_ID: ${{ vars.METRIKA_ID }}
         run: npm run build:static
 
       - name: Загрузка артефакта

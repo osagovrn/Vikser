@@ -44,18 +44,13 @@ export function initAnalytics(): void {
   document.head.appendChild(script);
 
   window.ym?.(id, "init", {
+    ssr: true,
+    webvisor: true,
     clickmap: true,
-    trackLinks: true,
+    ecommerce: "dataLayer",
+    referrer: document.referrer,
+    url: location.href,
     accurateTrackBounce: true,
-    webvisor: false,
+    trackLinks: true,
   });
-
-  const noscript = document.createElement("noscript");
-  const img = document.createElement("img");
-  img.src = `https://mc.yandex.ru/watch/${id}`;
-  img.alt = "";
-  img.style.position = "absolute";
-  img.style.left = "-9999px";
-  noscript.appendChild(img);
-  document.body.appendChild(noscript);
 }
