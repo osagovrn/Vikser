@@ -17,40 +17,20 @@ export function reachGoal(name: string): void {
 }
 
 /**
- * Подключает счётчик Метрики. Вызывается один раз при монтировании корня.
- * Пока VITE_METRIKA_ID не задан, на сайте нет ни счётчика, ни cookie.
+ * Официальный код счётчика Метрики. Возвращает пустую строку, если ID не задан,
+ * — тогда на сайте нет ни счётчика, ни cookie.
+ *
+ * Код вставляется в <head> статически (см. __root.tsx), а не через useEffect:
+ * так счётчик запускается сразу при разборе HTML и не зависит от гидратации.
  */
-export function initAnalytics(): void {
-  if (!METRIKA_ID || typeof document === "undefined") return;
-  if (document.getElementById("ym-counter")) return;
+export function metrikaSnippet(): string {
+  if (!METRIKA_ID) return "";
+  return `(function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}', 'ym');
 
-  const id = Number(METRIKA_ID);
-
-  // Очередь вызовов до загрузки tag.js — стандартный приём Метрики.
-  if (!window.ym) {
-    const stub = ((...args: unknown[]) => {
-      const self = stub;
-      self.a = self.a ?? [];
-      self.a.push(args);
-    }) as NonNullable<Window["ym"]>;
-    stub.a = [];
-    window.ym = stub;
-  }
-
-  const script = document.createElement("script");
-  script.id = "ym-counter";
-  script.async = true;
-  script.src = "https://mc.yandex.ru/metrika/tag.js";
-  document.head.appendChild(script);
-
-  window.ym?.(id, "init", {
-    ssr: true,
-    webvisor: true,
-    clickmap: true,
-    ecommerce: "dataLayer",
-    referrer: document.referrer,
-    url: location.href,
-    accurateTrackBounce: true,
-    trackLinks: true,
-  });
+    ym(${METRIKA_ID}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});`;
 }

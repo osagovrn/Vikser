@@ -1,7 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { NotFound } from "@/components/not-found";
-import { initAnalytics } from "@/lib/analytics";
+import { metrikaSnippet } from "@/lib/analytics";
 import { asset, METRIKA_ID } from "@/lib/site";
 import appCss from "../styles.css?url";
 import manropeCyrillic from "@/fonts/manrope-cyrillic.woff2?url";
@@ -78,14 +78,17 @@ function CookieNotice() {
 }
 
 function RootDocument() {
-  useEffect(() => {
-    initAnalytics();
-  }, []);
-
   return (
     <html lang="ru">
       <head>
         <HeadContent />
+        {METRIKA_ID ? (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: metrikaSnippet(),
+            }}
+          />
+        ) : null}
       </head>
       <body>
         <Outlet />
