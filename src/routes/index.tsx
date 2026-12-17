@@ -709,6 +709,69 @@ function Home() {
           </div>
         </section>
 
+        <aside className="band gd-band" id="greendew" aria-label="Реклама: Greendew">
+          <div className="shell">
+            <div className="gd-card">
+              <div className="gd-mark" aria-hidden="true">
+                <svg viewBox="0 0 80 48" role="img">
+                  <defs>
+                    <linearGradient
+                      id="gd-gold-vikser"
+                      x1="6"
+                      y1="7"
+                      x2="74"
+                      y2="42"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stopColor="#FBEDC9" />
+                      <stop offset=".45" stopColor="#E2BE80" />
+                      <stop offset="1" stopColor="#9C7442" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M40 25C33 13 20 6 11 13 2 21 6 35 17 36c9 1 16-5 23-11Z"
+                    fill="none"
+                    stroke="url(#gd-gold-vikser)"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M40 25c7-12 20-19 29-12 9 8 5 22-6 23-9 1-16-5-23-11Z"
+                    fill="none"
+                    stroke="url(#gd-gold-vikser)"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M40 8.5c1.2 5 2.5 6.3 7.5 7.5-5 1.2-6.3 2.5-7.5 7.5-1.2-5-2.5-6.3-7.5-7.5 5-1.2 6.3-2.5 7.5-7.5Z"
+                    fill="url(#gd-gold-vikser)"
+                  />
+                </svg>
+              </div>
+              <div className="gd-copy">
+                <p className="gd-kicker">Сайт компании · Greendew</p>
+                <h2 id="greendew-title">Этот сайт создан в Greendew</h2>
+                <p className="gd-text">
+                  Дизайн, вёрстка, тексты и SEO — студия Greendew. Создаём сайты под ключ для
+                  бизнеса и экспертов: от структуры до запуска.
+                </p>
+              </div>
+              <a
+                className="gd-link"
+                href="https://greendew.ru/"
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                aria-label="Greendew — сайты под ключ, greendew.ru"
+              >
+                <span>greendew.ru</span>
+                <span className="gd-link-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </div>
+          </div>
+        </aside>
+
         <section className="band" id="licenses">
           <div className="shell">
             <h2 className="section-rule">Лицензии и коды</h2>
@@ -934,6 +997,16 @@ function Home() {
         </div>
         <div className="shell legal">
           <span suppressHydrationWarning>© {YEAR} ООО «Фирма Виксер»</span>
+          <span className="gd-credit">
+            Сайт разработан{" "}
+            <a
+              href="https://greendew.ru/"
+              target="_blank"
+              rel="sponsored nofollow noopener noreferrer"
+            >
+              Greendew
+            </a>
+          </span>
           <Link to="/privacy">Политика конфиденциальности</Link>
         </div>
       </footer>
@@ -1000,6 +1073,27 @@ function Home() {
                 "@type": "Offer",
                 itemOffered: { "@type": "Service", name: s.title, description: s.text },
               })),
+            },
+          }),
+        }}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": abs("/#website"),
+            url: abs("/"),
+            name: "ООО «Фирма Виксер» — слаботочные системы в Воронеже",
+            inLanguage: "ru-RU",
+            publisher: { "@id": abs("/#organization") },
+            creator: {
+              "@type": "Organization",
+              name: "Greendew",
+              url: "https://greendew.ru/",
+              description: "Студия дизайна и разработки сайтов под ключ.",
             },
           }),
         }}
