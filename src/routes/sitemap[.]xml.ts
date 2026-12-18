@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { originFromRequest } from "@/lib/site";
 
 const PAGES = ["/", "/privacy"];
-const BUILD_DATE = "2026-11-07";
+const BUILD_DATE = "2026-12-18";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

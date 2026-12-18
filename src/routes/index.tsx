@@ -111,6 +111,33 @@ const services = [
   },
 ] as const;
 
+const VIKSER_FAQ = [
+  {
+    "q": "Какие слаботочные системы вы монтируете?",
+    "a": "Видеонаблюдение (СОТ), наружные сети связи (НСС), охранно-пожарную сигнализацию (ОПС), СОУЭ, СКУД, охранную сигнализацию, GPON, СКС, телефонизацию, радиофикацию, автоматизацию и системы для маломобильных групп населения (МГН)."
+  },
+  {
+    "q": "В каком регионе вы работаете?",
+    "a": "Воронеж и Воронежская область: монтаж, пусконаладка и обслуживание слаботочных систем."
+  },
+  {
+    "q": "Работаете ли вы с юридическими лицами?",
+    "a": "Да. ООО «Фирма Виксер» работает с организациями по договору. Реквизиты, лицензии и коды — в разделах «Лицензии и коды» и «Контакты»."
+  },
+  {
+    "q": "Есть ли лицензия на пожарную сигнализацию?",
+    "a": "Да. Пожарная составляющая — по лицензии МЧС № 8-Б/03418."
+  },
+  {
+    "q": "Сколько стоит монтаж слаботочной системы?",
+    "a": "Стоимость зависит от объекта: площади, количества камер и датчиков, типа кабеля и объёма работ. Позвоните или оставьте заявку на расчёт — инженер оценит задачу."
+  },
+  {
+    "q": "С какими объектами вы работали?",
+    "a": "В портфолио — Онкодиспансер (новый корпус), Marriott, складской комплекс и школа на Шишкова. Полный список с фото — в разделе «Объекты»."
+  }
+] as const;
+
 const projects: {
   title: string;
   place: string;
@@ -844,7 +871,38 @@ function Home() {
           </div>
         </section>
 
-      </main>
+      
+        <section className="band faq-vikser" id="faq" aria-labelledby="faq-vikser-title">
+          <div className="shell">
+            <h2 className="section-rule" id="faq-vikser-title">
+              Частые вопросы
+            </h2>
+            <div className="faq-vikser-list">
+              {VIKSER_FAQ.map((item) => (
+                <details key={item.q} className="faq-vikser-item">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: VIKSER_FAQ.map((item) => ({
+                    "@type": "Question",
+                    name: item.q,
+                    acceptedAnswer: { "@type": "Answer", text: item.a },
+                  })),
+                }),
+              }}
+            />
+          </div>
+        </section>
+
+</main>
 
       <footer className="footer" id="contacts">
         <div className="shell footer-grid">

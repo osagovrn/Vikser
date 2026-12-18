@@ -1645,3 +1645,14 @@ main[id] {
     background-position: 50% 0;
   }
 }
+
+
+/* ---------- FAQ (18.12.2026) ---------- */
+.faq-vikser { padding-bottom: 40px; }
+.faq-vikser-list { display: grid; gap: 10px; max-width: 920px; }
+.faq-vikser-item { border: 1px solid var(--color-line); border-radius: 12px; padding: 0 18px; background: rgba(255, 255, 255, 0.02); }
+.faq-vikser-item summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; position: relative; color: var(--color-fg); font-weight: 600; }
+.faq-vikser-item summary::-webkit-details-marker { display: none; }
+.faq-vikser-item summary::after { content: "+"; position: absolute; right: 0; top: 12px; color: var(--color-dim); font-size: 22px; line-height: 1; }
+.faq-vikser-item[open] summary::after { content: "−"; }
+.faq-vikser-item p { margin: 0 0 16px; color: var(--color-muted); font-size: 14px; line-height: 1.6; }
