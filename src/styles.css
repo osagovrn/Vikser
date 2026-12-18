@@ -1591,15 +1591,57 @@ main[id] {
   }
 }
 
-/* Greendew — только небольшая подпись в самом низу подвала */
+/* Greendew — золотая металлическая подпись в самом низу подвала */
 .gd-credit {
   color: #e2be80;
 }
 
-.gd-credit a {
-  color: inherit;
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .gd-credit {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(
+      100deg,
+      #9a733d 0%,
+      #d6ad6c 18%,
+      #f8e5b7 34%,
+      #fffaf0 43%,
+      #e5bd7e 54%,
+      #b68a4d 68%,
+      #f6dda9 84%,
+      #9a733d 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: gd-credit-shine 7s linear infinite;
+  }
+
+  .gd-credit a,
+  .gd-credit a:hover {
+    color: inherit;
+    -webkit-text-fill-color: inherit;
+  }
+
+  .gd-credit:hover {
+    filter: brightness(1.12);
+  }
 }
 
-.gd-credit a:hover {
-  color: #fbedc9;
+@keyframes gd-credit-shine {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-credit {
+    animation: none;
+    background-position: 50% 0;
+  }
 }
