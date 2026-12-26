@@ -109,6 +109,20 @@ async function walk(dir) {
 }
 await walk(out);
 
+// Next/Vite меняет хэш CSS между сборками. Языковые страницы лежат в public/
+// и приходят с прошлым хэшем — синхронизируем их со свежей главной до проверки ссылок.
+const mainHtml = await readFile(join(out, "index.html"), "utf8");
+const mainCss = (mainHtml.match(/href="([^"]+\.css)"/) || [])[1];
+if (mainCss) {
+  for (const file of htmlFiles) {
+    const html = await readFile(file, "utf8");
+    const old = (html.match(/href="([^"]+\.css)"/) || [])[1];
+    if (old && old !== mainCss) {
+      await writeFile(file, html.replaceAll(old, mainCss));
+    }
+  }
+}
+
 const missing = new Set();
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");

@@ -33,6 +33,9 @@ if (!html.includes('hreflang="en"')) {
 if (!html.includes('class="xlang"')) {
   html = html.replace("</body>", `${widget}</body>`);
 }
+if (!html.includes("xlang-position.js")) {
+  html = html.replace("</body>", '<script src="xlang-position.js" defer></script></body>');
+}
 fs.writeFileSync(indexFile, html);
 
 const smFile = path.join(OUT, "sitemap.xml");
