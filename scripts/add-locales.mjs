@@ -36,6 +36,9 @@ if (!html.includes('class="xlang"')) {
 if (!html.includes("xlang-position.js")) {
   html = html.replace("</body>", '<script src="xlang-position.js" defer></script></body>');
 }
+if (!html.includes("lang-autoswitch.js")) {
+  html = html.replace("</body>", '<script src="lang-autoswitch.js" defer></script></body>');
+}
 fs.writeFileSync(indexFile, html);
 
 const smFile = path.join(OUT, "sitemap.xml");
