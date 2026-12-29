@@ -57,6 +57,24 @@ if (existsSync(join(notFoundDir, "index.html"))) {
   await rm(notFoundDir, { recursive: true, force: true });
 }
 
+// 404.html prerender-нут для адреса /404, а открывается на произвольном
+// несуществующем URL — клиентский роутер не совпадает с серверной разметкой,
+// и React пишет в консоль ошибку гидратации #418. Интерактива на странице нет
+// (только обычные ссылки на "/" и tel:), поэтому убираем гидратационные
+// скрипты и modulepreload; CSS, разметка и Метрика остаются. Ссылки работают
+// нативно, без React.
+const notFoundFile = join(out, "404.html");
+if (existsSync(notFoundFile)) {
+  const beforeNotFound = await readFile(notFoundFile, "utf8");
+  const staticNotFound = beforeNotFound
+    .replace(/<script\b[^>]*data-tsr-stream-part[^>]*>[\s\S]*?<\/script>/g, "")
+    .replace(/<script\b[^>]*\btype="module"[^>]*>[\s\S]*?<\/script>/g, "")
+    .replace(/<script>[^<]*document\.currentScript\.remove\(\)[^<]*<\/script>/g, "")
+    .replace(/<link\b[^>]*\brel="modulepreload"[^>]*>/g, "");
+  await writeFile(notFoundFile, staticNotFound);
+  console.log(`404.html: статическая версия без гидратации (${beforeNotFound.length} → ${staticNotFound.length} байт)`);
+}
+
 // Канонический адрес страницы политики — со слэшем, как его отдаёт статический хостинг
 const policyHtml = join(out, "privacy", "index.html");
 if (existsSync(policyHtml)) {
